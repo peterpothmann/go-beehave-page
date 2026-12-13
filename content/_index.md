@@ -1,8 +1,9 @@
 ---
 title: BEEHAVE models in Go
-lead: Models of the BEEHAVE family, translated from NetLogo to the programming language Go.
+lead: >-
+  Models of the BEEHAVE family, translated from NetLogo to the programming
+  language Go.
 ---
-
 ## The BEEHAVE family
 
 [BEEHAVE](https://beehave-model.net/) is a family of models that simulate bee colonies and their foraging in a landscape. The models are written in [NetLogo](https://ccl.northwestern.edu/netlogo/):
@@ -15,4 +16,4 @@ lead: Models of the BEEHAVE family, translated from NetLogo to the programming l
 
 ## Why Go
 
-The Go versions run faster than NetLogo and do not need a graphical interface. They therefore suit large experiments on a computing cluster, and other Go programs can use them as a library. All Go versions on this site are built on the [Ark](https://github.com/mlange-42/ark) entity component system.
+The Go versions run faster than NetLogo. They therefore suit large experiments on a computing cluster, and other Go programs can use them as a library. All Go versions on this site are built on the [Ark](https://github.com/mlange-42/ark) entity component system.
