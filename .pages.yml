@@ -1,0 +1,136 @@
+# Configuration of Pages CMS (https://pagescms.org): which files editors see and which fields they fill in.
+# Editors always work on the branch "content". A workflow opens a pull request from "content" to "main" (EDITING.md).
+
+settings:
+  content:
+    # Keep keys of a file that no field below describes, instead of dropping them on save.
+    merge: true
+  commit:
+    # Record the editor, not the Pages CMS app, as author of each commit.
+    identity: user
+
+content:
+  - name: models
+    label: Models
+    type: collection
+    path: content/models
+    exclude: [_index.md]
+    filename: "{primary}.md"
+    view:
+      fields: [title, summary, weight]
+      primary: title
+      sort: [weight, title]
+      default:
+        sort: weight
+        order: asc
+    fields:
+      - name: title
+        label: Name of the Go version
+        type: string
+        required: true
+      - name: summary
+        label: Short description
+        description: One sentence. Shown in the table of models and below the name.
+        type: string
+        required: true
+      - name: weight
+        label: Position in the table
+        description: Lowest number first. Leave gaps, such as 10, 20, 30, so a model can be put in between later.
+        type: number
+        required: true
+      - name: original
+        label: Translates
+        description: Name of the NetLogo model.
+        type: string
+      - name: species
+        label: Species
+        description: Write scientific names between stars for italics, such as `*Bombus*`.
+        type: string
+      - name: developer
+        label: Go version by
+        type: string
+      - name: repository
+        label: Source code
+        description: Full link to the repository, starting with `https://`.
+        type: string
+        pattern: ^https://
+      - name: tools
+        label: Tools
+        description: Programs that build on the model, such as a graphical user interface.
+        type: object
+        list: true
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: url
+            label: Link
+            type: string
+            required: true
+          - name: description
+            label: Description
+            type: string
+      - name: references
+        label: References
+        description: Papers of the original model. Write the journal between stars for italics.
+        type: object
+        list: true
+        fields:
+          - name: text
+            label: Citation without DOI
+            type: text
+            required: true
+          - name: doi
+            label: DOI
+            description: Only the DOI, such as `10.1111/1365-2664.12222`.
+            type: string
+      - name: body
+        label: Text
+        description: "Keep the sections Scope, Validation and Usage, each one or two sentences."
+        type: rich-text
+
+  - name: home
+    label: Home page
+    type: file
+    path: content/_index.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: lead
+        label: Introduction
+        description: One sentence below the title.
+        type: string
+      - name: body
+        label: Text
+        type: rich-text
+
+  - name: models-page
+    label: Models page
+    type: file
+    path: content/models/_index.md
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: lead
+        label: Introduction
+        description: One sentence below the title.
+        type: string
+      - name: body
+        label: Text
+        description: Optional. Shown above the table of models.
+        type: rich-text
+
+  - name: notice
+    label: Notice on every page
+    type: file
+    path: data/site.yaml
+    fields:
+      - name: notice
+        label: Notice
+        description: Shown below the header of every page. Leave it empty to hide the notice.
+        type: text
