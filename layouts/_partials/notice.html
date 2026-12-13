@@ -1,0 +1,6 @@
+{{/* Notice below the header. The text is in data/site.yaml. */}}
+{{ with hugo.Data.site.notice }}
+<div class="notice" role="note">
+  <div class="wrap">{{ . | markdownify }}</div>
+</div>
+{{ end }}

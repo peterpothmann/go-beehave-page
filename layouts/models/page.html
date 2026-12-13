@@ -1,0 +1,32 @@
+{{/* Page of one model. The facts come from the front matter of content/models/<name>.md. */}}
+{{ define "main" }}
+<div class="wrap">
+  <h1>{{ .Title }}</h1>
+  {{ with .Summary }}<p class="lead">{{ . | plainify }}</p>{{ end }}
+
+  <table class="facts">
+    {{- with .Params.original }}<tr><th>Translates</th><td>{{ . | markdownify }}</td></tr>{{ end }}
+    {{- with .Params.species }}<tr><th>Species</th><td>{{ . | markdownify }}</td></tr>{{ end }}
+    {{- with .Params.developer }}<tr><th>Go version by</th><td>{{ . }}</td></tr>{{ end }}
+    {{- with .Params.repository }}<tr><th>Source code</th><td><a href="{{ . }}">{{ strings.TrimPrefix "https://" . }}</a></td></tr>{{ end }}
+  </table>
+
+  <div class="prose">
+    {{ .Content }}
+
+    {{ with .Params.tools }}
+    <h2>Tools</h2>
+    <ul>
+      {{ range . }}<li><a href="{{ .url }}">{{ .name }}</a>{{ with .description }}: {{ . }}{{ end }}</li>{{ end }}
+    </ul>
+    {{ end }}
+
+    {{ with .Params.references }}
+    <h2>References</h2>
+    <ul class="references">
+      {{ range . }}<li>{{ .text | markdownify }}{{ with .doi }} <a href="https://doi.org/{{ . }}">doi:{{ . }}</a>{{ end }}</li>{{ end }}
+    </ul>
+    {{ end }}
+  </div>
+</div>
+{{ end }}

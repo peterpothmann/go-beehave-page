@@ -1,0 +1,14 @@
+{{/* All models as one table. Context: the list of model pages, in the order to show. */}}
+<table class="models">
+  <thead>
+    <tr><th>Model</th><th>Translates</th></tr>
+  </thead>
+  <tbody>
+    {{- range . }}
+    <tr>
+      <td><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="summary">{{ .Summary | plainify }}</span></td>
+      <td data-label="Translates">{{ with .Params.original }}{{ . | markdownify }}{{ end }}</td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>

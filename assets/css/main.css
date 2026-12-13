@@ -1,0 +1,186 @@
+/* Colours and type follow beehave-model.net: yellow band, dark slate strip, condensed capitals for headings.
+   The fonts are served from this site (static/fonts), so no request goes to a font service. */
+
+@font-face {
+  font-family: "Oswald";
+  src: url("../fonts/oswald.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("../fonts/source-sans-3-italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --yellow: #ffde17;
+  --yellow-light: #fff4b0;
+  --slate: #2b3240;
+  --text: #333333;
+  --muted: #6a6a6a;
+  --rule: #dddddd;
+  --heading: "Oswald", "Arial Narrow", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", Arial, sans-serif;
+  --mono: ui-monospace, Consolas, Menlo, monospace;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--text);
+  font-family: var(--body);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.wrap {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Links: dark text, yellow underline */
+
+a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: #e2c000;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+a:hover { background: var(--yellow-light); }
+
+/* Headings */
+
+h1, h2, h3 {
+  font-family: var(--heading);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  color: #222222;
+}
+h1 { margin: 2.5rem 0 0.75rem; font-size: 2.4rem; }
+h2 { margin: 2.5rem 0 0.75rem; font-size: 1.5rem; }
+h3 { margin: 1.75rem 0 0.5rem; font-size: 1.2rem; }
+
+.lead { margin: 0 0 1.5rem; font-size: 1.3rem; }
+
+/* Header: yellow band with a slate strip below, as on beehave-model.net */
+
+.site-header {
+  background: var(--yellow);
+  border-bottom: 12px solid var(--slate);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  padding-top: 0.8rem;
+  padding-bottom: 0.8rem;
+}
+.site-header a {
+  color: #111111;
+  font-family: var(--heading);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.site-header a:hover { background: none; text-decoration: underline; }
+.site-title { font-size: 1.5rem; font-weight: 600; }
+.site-header nav { display: flex; gap: 1.5rem; }
+.site-header nav a { font-weight: 500; font-size: 1.05rem; }
+.site-header nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--slate); }
+
+/* Notice below the header */
+
+.notice {
+  background: var(--yellow-light);
+  border-bottom: 1px solid #ecd76a;
+  font-size: 0.95rem;
+}
+.notice .wrap { padding-top: 0.6rem; padding-bottom: 0.6rem; }
+
+/* Footer */
+
+.site-footer {
+  margin-top: 4rem;
+  background: var(--slate);
+  color: #e4e4e4;
+  font-size: 0.95rem;
+}
+.site-footer .wrap { padding-top: 1.5rem; padding-bottom: 2rem; }
+.site-footer p { margin: 0.4rem 0; }
+.site-footer a { text-decoration-color: var(--yellow); }
+.site-footer a:hover { background: none; color: var(--yellow); }
+
+/* Text */
+
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+  background: #f3f3f3;
+  padding: 0.1em 0.3em;
+}
+.prose pre {
+  overflow-x: auto;
+  padding: 0.8rem 1rem;
+  background: #f3f3f3;
+  border-left: 4px solid var(--yellow);
+}
+.prose pre code { background: none; padding: 0; }
+.references li { margin-bottom: 0.6rem; font-size: 1rem; }
+
+/* Tables: plain, with rules between rows */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0 1.5rem;
+}
+th, td {
+  padding: 0.55rem 1rem 0.55rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+th:last-child, td:last-child { padding-right: 0; }
+thead th {
+  border-bottom: 2px solid var(--slate);
+  font-family: var(--heading);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 0.95rem;
+}
+.prose table { width: auto; }
+
+.models td:first-child a { font-weight: 600; }
+.models .summary { display: block; color: var(--muted); font-size: 1rem; }
+
+.facts { border-top: 2px solid var(--slate); }
+.facts th { width: 9.5rem; color: var(--muted); font-weight: 400; }
+.facts td { min-width: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 36rem) {
+  h1 { font-size: 1.9rem; }
+  .models thead { display: none; }
+  .models tr, .models td { display: block; }
+  .models tr { padding: 0.5rem 0; border-bottom: 1px solid var(--rule); }
+  .models td { border: 0; padding: 0.1rem 0; }
+  .models td[data-label]::before { content: attr(data-label) ": "; color: var(--muted); }
+  .facts th { width: 7rem; }
+}

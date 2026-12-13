@@ -1,0 +1,20 @@
+baseURL: https://peterpothmann.github.io/go-beehave-page/
+locale: en
+title: BEEHAVE models in Go
+disableKinds: [taxonomy, term, rss]
+
+params:
+  # Shown in the footer and used for the "source of this site" link.
+  repository: https://github.com/peterpothmann/go-beehave-page
+
+menus:
+  main:
+    - name: Models
+      pageRef: /models
+      weight: 10
+
+markup:
+  goldmark:
+    renderer:
+      # Text is plain Markdown. Raw HTML in the text is not rendered.
+      unsafe: false
