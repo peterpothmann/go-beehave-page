@@ -19,6 +19,10 @@ The block between the two `---` lines at the top of a model file holds the facts
 
 To add a model, copy one of the files in `content/models`, rename it and change its text.
 
+## Editing without programming
+
+Editors change the text in the browser with [Pages CMS](https://pagescms.org) ([guide](EDITING.md)). They save on the branch `content`, and the workflow `content.yml` opens a pull request to `main`.
+
 ## Build the site locally
 
 Requires Hugo 0.172 or later.
@@ -44,3 +48,6 @@ Every push builds the site (`.github/workflows/site.yml`). A push to `main` also
 | `static/fonts` | Oswald and Source Sans 3, served from this site (SIL Open Font License, see the OFL files) |
 | `data/site.yaml` | notice below the header of every page |
 | `hugo.yaml` | site title, menu, base URL |
+| `.pages.yml` | fields of Pages CMS |
+| `.github/workflows` | `site.yml` builds and publishes the site, `content.yml` handles the branch `content` |
+| `EDITING.md` | guide for editors |

@@ -1,0 +1,82 @@
+# Keeps the branch "content" (where Pages CMS saves the text edits) and its pull request to "main" in order.
+#   - A push to "content" opens a pull request to "main", unless one is open already.
+#   - A push to "main" brings "content" up to date:
+#       - the push merged the pull request from "content", and "content" got no edit since: reset "content" to "main",
+#         so the squashed commits do not show up again in the next pull request
+#       - "content" holds no edits of its own: move it forward to "main"
+#       - otherwise: merge "main" into "content", so open edits build on the current site
+#     "content" is created from "main" if it is missing.
+# Needs: Settings > Actions > General > "Allow GitHub Actions to create and approve pull requests".
+# Branch updates made here with the workflow token start no other workflow, so the jobs cannot trigger each other.
+name: Content
+
+on:
+  push:
+    branches: [main, content]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: content-branch
+  cancel-in-progress: false
+
+env:
+  GH_TOKEN: ${{ github.token }}
+  GH_REPO: ${{ github.repository }}
+
+jobs:
+  open-pull-request:
+    if: github.ref == 'refs/heads/content'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Open a pull request from content to main
+        run: |
+          open=$(gh pr list --head content --base main --state open --json number --jq 'length')
+          if [ "$open" != "0" ]; then
+            echo "A pull request from content is open already."
+            exit 0
+          fi
+          ahead=$(gh api "repos/$GH_REPO/compare/main...content" --jq .ahead_by)
+          if [ "$ahead" = "0" ]; then
+            echo "content holds no edits."
+            exit 0
+          fi
+          gh pr create --base main --head content \
+            --title "Text edits from Pages CMS" \
+            --body "Text edits saved in Pages CMS on the branch content. Later edits are added to this pull request until it is merged."
+
+  follow-main:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Bring content up to date with main
+        env:
+          MAIN: ${{ github.sha }}
+        run: |
+          if ! gh api "repos/$GH_REPO/git/ref/heads/content" > /dev/null 2>&1; then
+            gh api -X POST "repos/$GH_REPO/git/refs" -f ref=refs/heads/content -f sha="$MAIN" > /dev/null
+            echo "Created content at $MAIN."
+            exit 0
+          fi
+          content=$(gh api "repos/$GH_REPO/git/ref/heads/content" --jq .object.sha)
+          merged=$(gh api "repos/$GH_REPO/commits/$MAIN/pulls" \
+            --jq '[.[] | select(.head.ref == "content" and .merged_at != null) | .head.sha][0] // empty')
+          if [ -n "$merged" ] && [ "$content" = "$merged" ]; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/heads/content" -f sha="$MAIN" -F force=true > /dev/null
+            echo "Pull request from content merged. Reset content to $MAIN."
+            exit 0
+          fi
+          ahead=$(gh api "repos/$GH_REPO/compare/$MAIN...content" --jq .ahead_by)
+          if [ "$ahead" = "0" ]; then
+            gh api -X PATCH "repos/$GH_REPO/git/refs/heads/content" -f sha="$MAIN" -F force=false > /dev/null
+            echo "Moved content forward to $MAIN."
+            exit 0
+          fi
+          if gh api -X POST "repos/$GH_REPO/merges" -f base=content -f head="$MAIN" \
+               -f commit_message="Merge main into content" > /dev/null; then
+            echo "Merged main into content, which holds $ahead commits of its own."
+          else
+            echo "::warning::main could not be merged into content (conflict). Resolve it in the pull request from content."
+          fi
