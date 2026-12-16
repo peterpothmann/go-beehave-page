@@ -1,5 +1,5 @@
 ---
-title: go-Bumble-BEEHAVE-fast
+title: GO-BumbleBEEHAVE-fast
 summary: The bumblebee model Bumble-BEEHAVE in Go, optimised for speed.
 weight: 30
 original: Bumble-BEEHAVE, in the version that ships with BEE-STEWARD
@@ -16,16 +16,16 @@ references:
     doi: 10.1111/2041-210X.13673
 ---
 
-go-Bumble-BEEHAVE-fast translates the bumblebee model Bumble-BEEHAVE from NetLogo to Go, in the version that ships with BEE-STEWARD. BEE-STEWARD simulates bumblebee colonies over several years in a nectar and pollen landscape built from maps.
+GO-BumbleBEEHAVE-fast translates the bumblebee model Bumble-BEEHAVE from NetLogo to Go, in the version that ships with BEE-STEWARD. BEE-STEWARD simulates bumblebee colonies over several years in a nectar and pollen landscape built from maps.
 
 ## Scope
 
-go-Bumble-BEEHAVE-fast translates the complete model. It started as a copy of [go-Bumble-BEEHAVE](../go-bumblebeehave/), with simplified code and cleaned-up names. One run takes about 200 times less time than in NetLogo.
+GO-BumbleBEEHAVE-fast translates the complete model. It started as a copy of [GO-BumbleBEEHAVE](../go-bumblebeehave/), with simplified code and cleaned-up names. One run takes about 200 times less time than in NetLogo.
 
 ## Validation
 
-Over 100 runs, the results of go-Bumble-BEEHAVE-fast agree with those of NetLogo ([list of differences to NetLogo](https://github.com/peterpothmann/go-bumblebeehave-fast/blob/main/docs/changes.md)).
+Over 100 runs, the results of GO-BumbleBEEHAVE-fast agree with those of NetLogo ([list of differences to NetLogo](https://github.com/peterpothmann/go-bumblebeehave-fast/blob/main/docs/changes.md)).
 
 ## Usage
 
-go-Bumble-BEEHAVE-fast is a command line program. A run file holds all inputs and can define experiments over many parameter values and landscapes.
+GO-BumbleBEEHAVE-fast is a command line program. A run file holds all inputs and can define experiments over many parameter values and landscapes.
